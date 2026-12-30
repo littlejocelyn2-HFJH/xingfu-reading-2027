@@ -230,6 +230,8 @@ function full(){return cv.clientHeight>window.innerHeight*.9}
 W.set=function(a){st.set(a,clock)};W.flip=function(){st.flip(clock)};W.demo=function(o){demo=o?1:0};W.run=function(b){run=b};
 /* 翻頁時：截一張目前畫面；並暫時降低更新頻率，讓翻頁順 */
 var calm=0,skip=0;
+W.still=function(){try{frame(last*1000+16)}catch(x){}};
+W.warm=function(){if(gift||cv.clientWidth)return;try{R.setSize(96,96,false);cv._w=0;cam.position.set(0,6,12);cam.lookAt(0,0,0);cam.aspect=1;cam.updateProjectionMatrix();R.render(st.s,cam)}catch(x){}};
 W.regrow=function(){st.regrow(clock)};
 W.shot=function(){try{frame(last*1000+16);var k=Math.min(1,760/cv.width),c=document.createElement("canvas");c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext("2d").drawImage(cv,0,0,c.width,c.height);return c.toDataURL("image/png")}catch(x){return""}};
 W.calm=function(ms){calm=Date.now()+ms};
